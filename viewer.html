@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF_Viewer</title>
+    <style>
+        body {
+            background-color: rgb(227, 237, 247);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #pdf_cont {
+            width: 100%;
+            max-width: 800px;
+        }
+        .page {
+            background: rgb(245, 214, 214);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rosybrown;
+            display: block;
+        }
+        .text_Layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .text_Layer span {
+            position: absolute;
+            white-space: nowrap;
+            color: transparent;}
+        .text_Layer ::selection {
+               background-color: #f0bcd7; 
+               color: #7a2659;      
+        }
+            
+    </style>
+</head>
+<body>
+    <div id="pdf_cont"></div>
+
+    <script type="module" src="viewer.js"></script> 
+</body>
+</html>
