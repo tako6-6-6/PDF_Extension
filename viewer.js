@@ -246,3 +246,45 @@ document.addEventListener('keydown', function(e) {
         }
     }
 });
+// Show or hide the popup
+document.addEventListener("dblclick", async (event) => {
+  const popup = document.getElementById("word-popup");
+  const word = window.getSelection().toString().trim().replace(/[.,;:!?()"]/g, "");
+
+  if (word === "" || word.includes(" ")) return; // only single words
+
+  popup.style.left = event.clientX + "px";
+  popup.style.top = (event.clientY + 15) + "px";
+  popup.textContent = "Loading...";
+  popup.style.display = "block";
+
+  const translation = await getTranslation(word);
+  const definition = await getDefinition(word);
+  popup.textContent = word + "\n\n" + translation + "\n\n" + definition;
+});
+
+document.addEventListener("click", () => {
+  document.getElementById("word-popup").style.display = "none";
+});
+
+async function getTranslation(word) {
+  try {
+    const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(word) + "&langpair=en%7Cka";
+    const response = await fetch(url);
+    const data = await response.json();
+    return data.responseData.translatedText;
+  } catch (error) {
+    return "Translation not available";
+  }
+}
+
+async function getDefinition(word) {
+  try {
+    const url = "https://api.dictionaryapi.dev/api/v2/entries/en/" + word.toLowerCase();
+    const response = await fetch(url);
+    const data = await response.json();
+    return data[0].meanings[0].definitions[0].definition;
+  } catch (error) {
+    return "Definition not found";
+  }
+}
